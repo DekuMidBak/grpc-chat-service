@@ -15,7 +15,13 @@ func NewPostgresPool() *pgxpool.Pool {
 	password := "postgres"
 	dbname := "chat"
 	host := "localhost"
+	if os.Getenv("DB_HOST") != "" {
+		host = os.Getenv("DB_HOST") 
+	}
 	port := "5433"
+	if os.Getenv("DB_PORT") != "" {
+		port = os.Getenv("DB_PORT") 
+	}
 
 	if os.Getenv("DB_HOST") != "" {
 		host = os.Getenv("DB_HOST")
